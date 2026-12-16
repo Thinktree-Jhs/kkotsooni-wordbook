@@ -1,0 +1,1 @@
+{"background_color": "#f6f7fb", "description": "영어 단어 10,000개 오프라인 플래시카드 단어장", "display": "standalone", "icons": [{"purpose": "any", "sizes": "512x512", "src": "./logo.webp", "type": "image/webp"}], "lang": "ko", "name": "꽃순이 단어장", "short_name": "꽃순이 단어장", "start_url": "./", "theme_color": "#1d2a52", "scope": "./"}
