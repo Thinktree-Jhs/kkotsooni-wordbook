@@ -129,15 +129,16 @@ function viewCard() {
   const item = deck[deckIndex % deck.length];
   if (!item) return `<div class="card"><h2>플래시카드</h2><p>선택한 범위에 단어가 없어요.</p></div>`;
   return `<div class="card"><h2>플래시카드 <span class="badge">${gradeLabel(item.grade)} · ${esc(item.level)}</span></h2>
+    <div class="judge-bar" role="group" aria-label="단어 판정">
+      <button class="judge again" id="cardAgain">↩ 다시 볼래요</button>
+      <button class="judge known" id="cardKnown">✓ 알고 있어요</button>
+    </div>
     <div class="flash" id="flashCard" role="button" tabindex="0" aria-label="카드 뒤집기">
       ${flipped
-        ? `<div class="ko">${esc(item.ko)}</div><div class="pos">${esc(item.en)} · ${esc(item.pos)}</div>${item.example ? `<div class="ex">${esc(item.example)}</div>` : ''}`
-        : `<div class="en">${esc(item.en)}</div><div class="pos">${esc(item.pos)} · 눌러서 뜻 보기</div>`}
+        ? `<div class="ko">${esc(item.ko)}</div><div class="en-row"><span class="pos">${esc(item.en)} · ${esc(item.pos)}</span><button class="speak-btn" data-speak="${esc(item.en)}" aria-label="발음 듣기">🔊</button></div>${item.example ? `<div class="ex">${esc(item.example)}</div>` : ''}`
+        : `<div class="en-row"><span class="en">${esc(item.en)}</span><button class="speak-btn" data-speak="${esc(item.en)}" aria-label="발음 듣기">🔊</button></div><div class="pos">${esc(item.pos)} · 눌러서 뜻 보기</div>`}
     </div>
     <div class="row">
-      <button class="btn secondary" data-speak="${esc(item.en)}">🔊 발음</button>
-      <button class="btn bad" id="cardAgain">다시 볼래요</button>
-      <button class="btn good" id="cardKnown">알고 있어요</button>
       <button class="btn secondary" id="cardNext">다음 →</button>
     </div>
     <p class="muted small">${(deckIndex % deck.length) + 1} / ${deck.length}</p>

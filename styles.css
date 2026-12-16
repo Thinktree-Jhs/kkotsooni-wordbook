@@ -37,6 +37,13 @@ body.dark .chip[aria-pressed="true"]{background:var(--accent);color:#1c2340;bord
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 .row .btn{flex:1}
+.judge-bar{display:flex;width:100%;border-radius:14px;overflow:hidden;margin-bottom:.8rem;box-shadow:var(--shadow)}
+.judge-bar .judge{flex:1;min-height:54px;border:0;font-weight:800;font-size:1rem;color:#fff;padding:.9rem .5rem}
+.judge-bar .judge.again{background:var(--bad)}
+.judge-bar .judge.known{background:var(--good);border-left:2px solid rgba(255,255,255,.55)}
+.judge-bar .judge:active{filter:brightness(.92)}
+.en-row{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap}
+.speak-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);font-size:1.15rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .flash{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem;cursor:pointer;user-select:none}
 .flash .en{font-size:2.1rem;font-weight:800;word-break:break-word}
 .flash .ko{font-size:1.5rem;font-weight:700}
