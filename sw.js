@@ -1,4 +1,4 @@
-const CACHE = 'kkotsooni-wordbook-v4';
+const CACHE = 'kkotsooni-wordbook-v5';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './logic.js', './words.json', './logo.webp', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
